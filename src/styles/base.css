@@ -1,0 +1,162 @@
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: Newsreader;
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-standard-italic.woff2')
+    format('woff2');
+}
+:root {
+  --ink: #15161a;
+  --line: #dedfdf;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gutter: clamp(22px, 3.7vw, 80px);
+  --pack: #e5e9ea;
+  --split: 49%;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+body {
+  font:
+    400 16px/1.45 'Inter Tight',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  background: white;
+}
+[hidden] {
+  display: none !important;
+}
+a,
+button,
+input {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  letter-spacing: inherit;
+}
+a,
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+input {
+  background: none;
+  padding: 0;
+  border: none;
+}
+img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+svg {
+  width: 1.35em;
+  height: 1.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+:focus-visible {
+  outline: 2px solid #467bb8;
+  outline-offset: 3px;
+}
+::selection {
+  background: #dfdcd6;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.small {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.icon,
+.round {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.icon {
+  width: 34px;
+  height: 42px;
+  transition: transform 0.25s var(--ease);
+}
+.icon:hover {
+  transform: translateY(-2px);
+}
+.round {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  border: 1px solid #0003;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.round:hover,
+.skin-hint,
+.shop {
+  color: white;
+  background: var(--ink);
+}
+.shop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 22px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background 0.25s;
+}
+.shop:hover {
+  background: #39393c;
+}
+.shop svg,
+.store-link svg {
+  width: 18px;
+  transition: transform 0.35s var(--ease);
+}
+.shop:hover svg,
+.store-link:hover svg {
+  transform: translate(2px, -2px);
+}
+em {
+  font-family: Newsreader, 'Iowan Old Style', Georgia, serif;
+  font-weight: 340;
+  letter-spacing: -0.045em;
+  font-size: 1.08em;
+  line-height: 0;
+  vertical-align: -0.045em;
+}

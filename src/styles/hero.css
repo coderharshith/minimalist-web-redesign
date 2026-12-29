@@ -1,0 +1,253 @@
+/* The headline moves within one stage, from the hero to the left column. */
+.story {
+  position: relative;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pinned .story {
+  height: calc(100vh + var(--travel));
+  height: calc(100dvh + var(--travel));
+}
+.pinned .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+}
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  color: #14161c;
+  container-type: size;
+  overflow: hidden;
+  background: #fff;
+}
+.hero-copy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-heading {
+  font-size: min(8.05cqw, 16.5cqh, 122px, max(30px, (100cqh - 150px)/3.5));
+  line-height: 1.03;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  word-spacing: 0.035em;
+  width: max-content;
+  transform: translateY(-0.035em);
+  transition:
+    opacity 1.05s ease 0.11s,
+    transform 1.28s cubic-bezier(0.16, 0.7, 0.22, 1);
+  will-change: opacity, transform;
+}
+.line {
+  display: flex;
+  justify-content: center;
+  gap: 0.2em;
+}
+.line > span {
+  white-space: nowrap;
+}
+.exploring:not(.in-scroll) .hero-heading {
+  opacity: 0;
+  transform: translateY(-0.035em) scale(0.86);
+  transition:
+    opacity 0.86s cubic-bezier(0.46, 0.07, 0.52, 0.95),
+    transform 1s cubic-bezier(0.18, 0.67, 0.24, 1);
+}
+
+@container (aspect-ratio < 4/5) and (width < 761px) {
+  .hero-heading {
+    font-size: min(19cqw, 12.5cqh, (100cqh - 162px)/6.25);
+  }
+  .line,
+  .line > span {
+    display: block;
+  }
+}
+#products,
+#reveal {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.62;
+  transition: opacity 0.45s var(--ease);
+}
+#products {
+  inset: 6% -11%;
+  width: 122%;
+  height: 88%;
+  object-fit: contain;
+  clip-path: circle(0 at center);
+}
+#reveal {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.exploring:not(.in-scroll) #reveal,
+.exploring:not(.in-scroll) #products {
+  opacity: 1;
+}
+.in-scroll #reveal,
+.in-scroll #products {
+  opacity: 0;
+}
+.navbar,
+.hero-foot {
+  position: absolute;
+  inset-inline: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 4;
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.25s,
+    visibility 0s;
+}
+.navbar {
+  top: 0;
+  height: clamp(74px, 11vh, 102px);
+  gap: 2vw;
+}
+.navbar .brand img {
+  width: clamp(134px, 12vw, 187px);
+  height: auto;
+}
+.categories,
+.tools,
+.categories button {
+  display: flex;
+  align-items: center;
+}
+.categories,
+.tools {
+  font-weight: 500;
+  font-size: clamp(14px, 1.12vw, 17px);
+}
+.categories {
+  gap: clamp(18px, 2.05vw, 42px);
+}
+.categories button {
+  gap: 5px;
+}
+.categories svg {
+  width: 14px;
+  stroke-width: 2;
+}
+.categories > *,
+.track,
+.group a,
+.group button {
+  position: relative;
+}
+.categories > *::after,
+.track::after,
+.group a::after,
+.group button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+.categories > :hover::after,
+.track:hover::after,
+.group a:hover::after,
+.group button:hover::after {
+  transform: scaleX(1);
+}
+.tools {
+  gap: 0.55vw;
+}
+.tools svg {
+  width: 22px;
+  height: 22px;
+}
+.track {
+  margin-right: 1vw;
+}
+.menu-toggle {
+  display: none;
+}
+.hero-foot {
+  bottom: clamp(19px, 4.5vh, 55px);
+}
+.explore,
+.hint,
+.thumbs {
+  display: flex;
+  align-items: center;
+}
+.explore {
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.explore svg {
+  transform: rotate(90deg);
+  transition: transform 0.35s var(--ease);
+}
+.explore:hover svg {
+  transform: translateY(4px) rotate(90deg);
+}
+.thumbs img {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  border: 2px solid white;
+  object-fit: contain;
+  background: var(--pack);
+  transition: margin 0.3s var(--ease);
+}
+.thumbs img + img {
+  margin-left: -10px;
+}
+.explore:hover img + img {
+  margin-left: -4px;
+}
+.hint {
+  gap: 12px;
+  color: #626367;
+  transition: opacity 0.3s;
+}
+.hint i {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1px dashed currentColor;
+  display: grid;
+  place-items: center;
+}
+.hint i::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.exploring .hint {
+  opacity: 0;
+}
+.in-scroll .navbar,
+.in-scroll .hero-foot {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition-delay: 0s, 0s, 0.4s;
+}
+.in-scroll .hero-foot {
+  transform: translateY(100%);
+}

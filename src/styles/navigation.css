@@ -1,0 +1,147 @@
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  position: fixed;
+  margin: 0 0 0 auto;
+  inset: 0;
+  height: 100dvh;
+  width: min(100%, 485px);
+  max-height: none;
+  max-width: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+dialog[open] {
+  animation: drawer 0.38s var(--ease);
+}
+dialog::backdrop {
+  background: #13141555;
+  backdrop-filter: blur(4px);
+}
+@keyframes drawer {
+  from {
+    transform: translateX(100%);
+  }
+}
+.drawer {
+  padding: clamp(22px, 3vw, 40px);
+}
+.drawer-head,
+.menu-list > *,
+.quick,
+.input-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.drawer-head {
+  margin-bottom: 30px;
+}
+.drawer-head h2 {
+  font-size: 39px;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+.menu-list > * {
+  font-size: 23px;
+  letter-spacing: -0.035em;
+  width: 100%;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.menu-list > :hover,
+.quick a:hover {
+  opacity: 0.6;
+}
+.quick {
+  margin-block: 26px;
+}
+#sellers [data-step] {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+#sellers img {
+  width: 55px;
+  height: auto;
+}
+#sellers b {
+  display: block;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.15;
+}
+#sellers small {
+  display: block;
+  color: #616365;
+  margin-top: 6px;
+}
+#sellers span + span {
+  margin-left: auto;
+}
+#sellers a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.drawer .shop {
+  margin-top: 30px;
+}
+.input-row {
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 30px;
+}
+.input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+}
+#empty {
+  margin-top: 24px;
+}
+.back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #606062;
+  font-size: 14px;
+}
+.back svg {
+  transform: rotate(180deg);
+  width: 15px;
+}
+.subgroups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 24px;
+}
+.subgroups section {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+}
+.subgroups h3 {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.subgroups section a {
+  display: block;
+  padding: 4px 0;
+  color: #4a4b4f;
+  font-size: 15px;
+}
+.subgroups section a:hover {
+  color: black;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.subgroups .shop,
+.subgroups section:only-of-type {
+  grid-column: 1/-1;
+  margin-top: 0;
+}
