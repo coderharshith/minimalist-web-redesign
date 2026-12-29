@@ -7,19 +7,15 @@ import { submenus } from '../src/data/navigation.js'
 import { careProducts, collections } from '../src/data/collections.js'
 import { profiles, silhouette } from '../src/data/profiles.js'
 
-test('every routine and care photo has a matching application effect', () => {
+test('the four routine previews stay intact and only hair serum and body lotion animate in collections', () => {
   assert.deepEqual(
     products.map((p) => p.formula),
     ['clear', 'gold', 'cream', 'cream'],
   )
-  assert.deepEqual(Object.fromEntries(careProducts.map((p) => [p.id, p.formula])), {
-    growth: 'clear',
-    shampoo: 'milk',
-    wash: 'clear',
-    lotion: 'cream',
-    nourish: 'milk',
-    delicate: 'clear',
-  })
+  assert.deepEqual(
+    collections.map((group) => group.items.filter((p) => p.preview).map((p) => [p.id, p.preview])),
+    [[['growth', 'serum']], [['lotion', 'lotion']], []],
+  )
 })
 
 test('each product has its own anchor, local photos, size, price and variant', () => {

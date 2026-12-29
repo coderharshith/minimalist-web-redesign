@@ -4,12 +4,12 @@ import { useBrush } from '../motion/useBrush'
 import Dropper from './Dropper'
 import Icon from './Icon'
 
-export default function Application({ product, active, routine = false }) {
+export default function Application({ product, active }) {
   const [revealed, setRevealed] = useState(false)
   const button = useRef(null)
   const timer = useRef(null)
   const base = photo(product.image)
-  const glow = routine ? photo('glow') : base
+  const glow = photo('glow')
   const { canvas, fallback } = useBrush(button, glow, { skin: true, disabled: !active || revealed })
   const { formula } = product
   const hint =
@@ -34,26 +34,22 @@ export default function Application({ product, active, routine = false }) {
       ref={button}
       className="skin"
       data-formula={formula}
-      aria-label={
-        (revealed ? 'Reset' : hint) + '. ' + product.alt + (routine ? '. AI illustration.' : '.')
-      }
+      aria-label={(revealed ? 'Reset' : hint) + '. ' + product.alt + '. AI illustration.'}
       aria-pressed={revealed}
       disabled={!active}
       onClick={toggle}
     >
-      <img alt="" loading={routine ? 'eager' : 'lazy'} src={base} />
+      <img alt="" src={base} />
       {formula === 'gold' && (
         <span className="serum-base" style={{ backgroundImage: 'url(' + glow + ')' }} />
       )}
       <span ref={fallback} className="shine" style={{ backgroundImage: 'url(' + glow + ')' }} />
       <canvas ref={canvas} aria-hidden="true" />
       <Dropper formula={formula} />
-      {routine && (
-        <span className="skin-hint">
-          <Icon name={formula === 'cream' ? 'spark' : 'drop'} />
-          <span>{revealed ? 'Reset' : hint}</span>
-        </span>
-      )}
+      <span className="skin-hint">
+        <Icon name={formula === 'cream' ? 'spark' : 'drop'} />
+        <span>{revealed ? 'Reset' : hint}</span>
+      </span>
     </button>
   )
 }

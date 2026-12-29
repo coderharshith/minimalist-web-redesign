@@ -7,7 +7,7 @@ export const collections = [
     items: [
       {
         id: 'growth',
-        formula: 'clear',
+        preview: 'serum',
         name: 'Hair Growth Actives 18%',
         type: 'Hair Serum',
         size: '30 ml',
@@ -22,7 +22,6 @@ export const collections = [
       },
       {
         id: 'shampoo',
-        formula: 'milk',
         name: 'Anti-Dandruff 3.5%',
         type: 'Shampoo',
         size: '200 ml',
@@ -44,7 +43,6 @@ export const collections = [
     items: [
       {
         id: 'wash',
-        formula: 'clear',
         name: 'Salicylic Acid + LHA 2%',
         type: 'Body Wash',
         size: '200 ml',
@@ -59,7 +57,7 @@ export const collections = [
       },
       {
         id: 'lotion',
-        formula: 'cream',
+        preview: 'lotion',
         name: 'Niacinamide 5%',
         type: 'Body Lotion',
         size: '180 g',
@@ -81,7 +79,6 @@ export const collections = [
     items: [
       {
         id: 'nourish',
-        formula: 'milk',
         name: 'Ceramide & Squalane',
         type: 'Nourishing Lotion',
         size: '300 ml',
@@ -96,7 +93,6 @@ export const collections = [
       },
       {
         id: 'delicate',
-        formula: 'clear',
         name: 'Ceramide & Vitamin B5',
         type: 'Delicate Cleanser',
         size: '400 ml',

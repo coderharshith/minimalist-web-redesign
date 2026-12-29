@@ -6,15 +6,21 @@ import { collections } from '../data/collections'
 import { photo } from '../data/images'
 import Icon from './Icon'
 import CarePack from './CarePack'
-import Application from './Application'
+import CarePreview from './CarePreview'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 function CareSection({ group, number }) {
-  const [selected, select] = useState(0)
+  const featured = group.items.findIndex((item) => item.preview)
+  const [selected, select] = useState(Math.max(0, featured))
   const title = group.name + ' care'
   return (
-    <section className="care-section" id={group.id} aria-label={title}>
+    <section
+      className="care-section"
+      id={group.id}
+      aria-label={title}
+      data-interactive={featured !== -1}
+    >
       <div className="care-heading">
         <h2>
           {group.name} <em>care</em>
@@ -26,10 +32,22 @@ function CareSection({ group, number }) {
       <div className="collection-grid">
         <div className="concern-photo">
           {group.items.map((p, i) => (
-            <div className="concern-layer" key={p.id} aria-hidden={i !== selected}>
-              <Application product={p} active={i === selected} />
+            <div
+              className="concern-layer"
+              key={p.id}
+              aria-hidden={i !== selected}
+              inert={i !== selected}
+            >
+              {p.preview ? (
+                <CarePreview product={p} active={i === selected} />
+              ) : (
+                <img className="still-photo" loading="lazy" src={photo(p.image)} alt={p.alt} />
+              )}
               <div className="concern-caption">
-                <span className="small">Concern &nbsp; 0{i + 1} / 02</span>
+                <span className="small">
+                  {p.type}
+                  {p.preview && ' · Illustration'}
+                </span>
                 <h3>
                   {p.concern[0]} <em>{p.concern[1]}</em>
                 </h3>
@@ -49,10 +67,11 @@ function CareSection({ group, number }) {
           <article
             key={p.id}
             className="care-card"
+            data-preview={p.preview}
             onPointerEnter={(e) => {
-              if (e.pointerType === 'mouse') select(i)
+              if (featured !== -1 && e.pointerType === 'mouse') select(i)
             }}
-            onFocus={() => select(i)}
+            onFocus={featured !== -1 ? () => select(i) : undefined}
           >
             <a
               href={'https://beminimalist.co/products/' + p.url}
@@ -109,11 +128,11 @@ export default function Collections({ navigate }) {
     () => {
       const media = gsap.matchMedia()
       media.add('(prefers-reduced-motion: no-preference)', () => {
-        const groups = root.current.querySelectorAll('.care-section')
+        const groups = root.current.querySelectorAll('.care-section[data-interactive="true"]')
         for (const section of groups) {
           const heading = section.querySelector('.care-heading')
           const photo = section.querySelector('.concern-photo')
-          const cards = section.querySelectorAll('.care-card')
+          const card = section.querySelector('.care-card[data-preview]')
           gsap.from(heading, {
             y: 38,
             opacity: 0,
@@ -127,18 +146,12 @@ export default function Collections({ navigate }) {
             ease: 'power2.out',
             scrollTrigger: { trigger: photo, start: 'top 96%', once: true },
           })
-          gsap.from(photo.querySelectorAll('.concern-layer .skin'), {
-            yPercent: -9,
-            ease: 'none',
-            scrollTrigger: { trigger: photo, start: 'top bottom', end: 'bottom top', scrub: 0.65 },
-          })
-          gsap.from(cards, {
+          gsap.from(card, {
             y: 110,
             autoAlpha: 0,
-            stagger: 0.14,
             duration: 1.04,
             ease: 'power3.out',
-            scrollTrigger: { trigger: cards[0], start: 'top 96%', once: true },
+            scrollTrigger: { trigger: card, start: 'top 96%', once: true },
           })
         }
       })

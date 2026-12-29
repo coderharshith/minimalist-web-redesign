@@ -33,7 +33,9 @@ Deploy the contents of `dist/` to a static host. Asset URLs are relative. Sectio
 
 ## Motion and performance
 
-[Application.jsx](src/components/Application.jsx) handles hover, tap and keyboard previews on the four routine photos and the two photos per collection. Each product selects a `formula` of `clear`, `gold`, `milk` or `cream`. [Dropper.jsx](src/components/Dropper.jsx) draws the matching applicator. The cream trail dissolves before the illuminated patch fades. These are illustrative texture previews.
+[Application.jsx](src/components/Application.jsx) handles the four routine photos. [Dropper.jsx](src/components/Dropper.jsx) draws a clear or amber dropper or a cream nozzle.
+
+In the collections, only the hair serum and body lotion opt into [CarePreview.jsx](src/components/CarePreview.jsx). Hover, tap or press Enter to preview an application. The serum drop recedes before the illustrated hairs appear. The lotion spreads into a patch of smoother skin. These previews illustrate the products and do not predict real results or treatment times. The remaining photos are static, including all baby care.
 
 The product shapes in [profiles.js](src/data/profiles.js) use a 300 × 640 window centered on the pack photo. [ProductModel.jsx](src/components/ProductModel.jsx) uses this outline for the still view and loads the curved Three.js surface on pointer movement. The texture is a front projection, so the viewing angle stays close to the label. The cleanser’s pipette and droplet track the same pointer as the skin brush. The illustration is separate from the usage instructions.
 

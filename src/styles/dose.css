@@ -47,13 +47,6 @@
     1px 2px 2px #6f340999,
     6px 7px 6px #81380442;
 }
-.dose.milk .bead,
-.dose.milk .falling {
-  background-color: #fff9eecd;
-}
-.dose.milk .pipette {
-  filter: brightness(1.2) saturate(0.4) drop-shadow(6px 9px 5px #34281b44);
-}
 .dose .pipette.nozzle {
   width: 132%;
   left: -16%;

@@ -65,7 +65,7 @@
   color: white;
 }
 .concern-layer,
-.concern-layer .skin,
+.concern-layer .still-photo,
 .concern-layer::after {
   position: absolute;
   inset: 0;
@@ -79,11 +79,87 @@
   opacity: 0;
   pointer-events: none;
 }
-.concern-layer .skin {
-  height: 112%;
+.concern-layer .still-photo {
+  object-fit: cover;
+  object-position: 50% 54%;
 }
-.concern-layer .shine {
-  filter: brightness(1.16) saturate(1.05);
+.care-preview {
+  container-type: size;
+  cursor: pointer;
+}
+.preview-result {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.preview-result[data-fading='true'] {
+  opacity: 0;
+}
+.care-preview img,
+.care-preview .fine-hair {
+  object-fit: cover;
+  object-position: center;
+}
+.care-preview[data-dosing] .dose {
+  animation: absorb 1.72s ease forwards;
+}
+.care-preview[data-preview='lotion'] .dose {
+  animation-duration: 2.45s;
+}
+.care-preview[data-dosing] .pipette {
+  animation:
+    dispense 1.28s var(--ease) both,
+    withdraw 0.58s 0.68s ease-in forwards;
+}
+.care-preview .smooth-patch {
+  position: absolute;
+  pointer-events: none;
+  left: var(--px);
+  top: var(--py);
+  width: min(89cqw, 103cqh);
+  aspect-ratio: 1.22;
+  background-size: 305% auto;
+  background-position: 55% 72%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  filter: saturate(0.67) brightness(1.15);
+  mask-image: radial-gradient(ellipse closest-side, #000 42%, #000c 58%, #0004 82%, transparent);
+  animation: moisturize 1.63s 0.8s var(--ease) both;
+}
+@keyframes absorb {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  14%,
+  69% {
+    opacity: 1;
+  }
+}
+@keyframes withdraw {
+  to {
+    opacity: 0;
+    translate: 20% -9%;
+  }
+}
+@keyframes moisturize {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-12deg) scale(0.13);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+  }
+}
+.care-section[data-interactive='false'] *,
+.care-section[data-interactive='false'] *::before,
+.care-section[data-interactive='false'] *::after {
+  transition: none;
+  animation: none;
+}
+.care-section[data-interactive='false'] .store-link:hover svg {
+  transform: none;
 }
 .concern-layer::after,
 .concern-caption {
@@ -157,10 +233,10 @@
   height: 76%;
   transition: transform 0.9s var(--ease);
 }
-.care-card a:hover .care-cutout {
+.care-card[data-preview] a:hover .care-cutout {
   transform: translateY(-3%) scale(1.045) rotate(-2deg);
 }
-.care-card a:hover .care-art::before {
+.care-card[data-preview] a:hover .care-art::before {
   transform: scale(0.88);
   opacity: 0.62;
 }
