@@ -1,6 +1,6 @@
 # Minimalist skin care storefront
 
-A React and Vite storefront with a pointer-driven paper reveal and a scroll-linked product routine. The source is JavaScript with JSX, CSS and one GLSL shader. The production build serves static files and needs no application server or API keys.
+A React and Vite storefront with a pointer-driven paper reveal, a four-step skin routine and collections for hair, body and baby care. The production build serves static files and needs no application server or API keys.
 
 ## Run locally
 
@@ -24,6 +24,8 @@ Deploy the contents of `dist/` to a static host. Asset URLs are relative. Sectio
 
 ## Change the site
 
+- Edit [collections.js](src/data/collections.js) for the two products and concerns in each care section. The product ID selects its WebP photo and the outline in [CarePack.jsx](src/components/CarePack.jsx). Check the current price on the linked product page and update the offer in [Hero.jsx](src/components/Hero.jsx) when the promotion changes.
+- The additional product and concern photos come from [Minimalist](https://beminimalist.co/), including its [hair](https://beminimalist.co/collections/hair), [body](https://beminimalist.co/collections/bath-body) and [baby](https://beminimalist.co/collections/baby-care) collections.
 - Start with [App.jsx](src/App.jsx) for the layout and drawer state. [Components](src/components/) contain the hero, header, product steps, skin study, menu and footer.
 - Edit [products.js](src/data/products.js) to reorder steps, update prices, add search terms or change a product variant. Each entry needs a unique ID, a product photo and a skin image. Put WebP files in [assets](src/assets/) and use their names without extensions. The controls and travel distance adapt to the list length.
 - Edit [navigation.js](src/data/navigation.js) for category destinations. Store links, search submissions, account, order tracking and checkout use the official Minimalist site. Prices and available variants are a snapshot. Check them against the store before publishing.
@@ -31,9 +33,13 @@ Deploy the contents of `dist/` to a static host. Asset URLs are relative. Sectio
 
 ## Motion and performance
 
+[Application.jsx](src/components/Application.jsx) handles hover, tap and keyboard previews on the four routine photos and the two photos per collection. Each product selects a `formula` of `clear`, `gold`, `milk` or `cream`. [Dropper.jsx](src/components/Dropper.jsx) draws the matching applicator. The cream trail dissolves before the illuminated patch fades. These are illustrative texture previews.
+
+The product shapes in [profiles.js](src/data/profiles.js) use a 300 × 640 window centered on the pack photo. [ProductModel.jsx](src/components/ProductModel.jsx) uses this outline for the still view and loads the curved Three.js surface on pointer movement. The texture is a front projection, so the viewing angle stays close to the label. The cleanser’s pipette and droplet track the same pointer as the skin brush. The illustration is separate from the usage instructions.
+
 [useStory.js](src/motion/useStory.js) connects a GSAP ScrollTrigger timeline to native scrolling. CSS keeps the stage in view. GSAP interpolates the headline and routine transforms, while React updates on changes of section or interaction state. The previous and next controls use ScrollToPlugin and support the arrow keys.
 
-[storyMath.js](src/motion/storyMath.js) holds scroll distances measured in viewport heights. The scrub setting is in seconds. The hover fade and depth are in [hero.css](src/styles/hero.css). The product canvas sits above the headline. The text returns after a short delay when the pointer enters transparent space.
+[storyMath.js](src/motion/storyMath.js) holds scroll distances measured in viewport heights. The scrub setting is in seconds. A fully opaque reveal covers the headline locally while the remaining letters stay fixed. Each brush mark fades independently using [brushMath.js](src/motion/brushMath.js). The offer badge is positioned in [hero.css](src/styles/hero.css).
 
 [brush.js](src/motion/brush.js) samples alpha on a small copy of the PNG, collects a bounded stroke and requests animation frames while the trail fades. The Three.js [renderer](src/motion/brushRenderer.js) draws only the affected rectangle with [paper.frag](src/motion/paper.frag). The shader and core are loaded separately. Browsers without WebGL 2 use a CSS mask. The renderer does not run a permanent animation loop.
 

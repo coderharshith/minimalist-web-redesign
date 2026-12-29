@@ -1,4 +1,5 @@
 const shapes = {
+  drop: <path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13ZM9 15q0 2 2 3" />,
   right: <path d="M3 12h18M13 4l8 8-8 8" />,
   external: <path d="M5 19 19 5M5 5h14v14" />,
   down: <path d="m5 9 7 7 7-7" />,

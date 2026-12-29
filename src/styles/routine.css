@@ -1,4 +1,9 @@
 /* One paired skin study and product per step. */
+:root {
+  --studio:
+    radial-gradient(ellipse at 40% 32%, #fff8, transparent 62%),
+    linear-gradient(140deg, #e4e4df, #f2f2ef 58%, #e7e7e3);
+}
 .routine {
   position: relative;
 }
@@ -25,18 +30,20 @@
   border: 0;
   min-height: 0;
   visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity 0.56s ease,
-    visibility 0s 0.58s;
+  z-index: 1;
 }
 .pinned .step.current {
-  opacity: 1;
   visibility: visible;
-  transition-delay: 0s;
+  z-index: 2;
+}
+.pinned .routine::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 var(--split);
+  background: var(--studio);
 }
 .study {
-  padding: clamp(30px, 5.3vh, 76px) clamp(32px, 5.3vw, 132px);
+  padding: clamp(30px, 5.1vh, 76px) clamp(32px, 5.1vw, 132px);
   display: flex;
   flex-direction: column;
   gap: clamp(20px, 3.8vh, 58px);
@@ -48,17 +55,17 @@
 .pinned .heading-space {
   display: block;
   height: 19vh;
-  height: 19dvh;
+  height: 17dvh;
   flex: none;
 }
 .study figure {
   position: relative;
   height: clamp(230px, 34vh, 520px);
   overflow: hidden;
-  background: #d49465;
+  background: #c18b69;
 }
 .pinned .study figure {
-  height: 33dvh;
+  height: 37dvh;
   min-height: 20dvh;
   max-height: 38vw;
   flex: 1 1 auto;
@@ -130,19 +137,25 @@ figcaption {
 }
 .notes h3 {
   font-weight: 400;
-  font-size: clamp(32px, min(3.3vw, 6.5vh), 72px);
+  font-size: clamp(32px, min(3.12vw, 6vh), 72px);
   line-height: 1.08;
   letter-spacing: -0.05em;
 }
 .notes {
-  font-size: clamp(15px, min(1.25vw, 2.38vh), 22px);
-  line-height: 1.38;
+  font-size: clamp(15px, min(1.1vw, 2.12vh), 22px);
+  line-height: 1.48;
 }
 .notes p {
   color: #4a4b50;
   margin-top: 0.64em;
-  max-width: 51ch;
+  max-width: 58ch;
   text-wrap: pretty;
+}
+.notes .use {
+  border-top: 1px solid var(--line);
+  margin-top: 0.9em;
+  padding-top: 0.8em;
+  font-size: 0.94em;
 }
 .notes strong {
   font-weight: 600;
@@ -154,8 +167,11 @@ figcaption {
   min-width: 0;
   min-height: 0;
   grid-template-rows: 1fr auto;
-  background: var(--pack);
+  background: var(--studio);
   overflow: hidden;
+}
+.pinned .showcase {
+  background: none;
 }
 .picture {
   position: relative;
@@ -169,57 +185,97 @@ figcaption {
   position: absolute;
   top: var(--gutter);
   left: var(--gutter);
-  transform: translateY(13px);
+  height: 43px;
   display: flex;
   align-items: center;
   gap: 12px;
 }
 .tag i {
-  width: 29px;
-  height: 3px;
+  width: 27px;
+  height: 2px;
   background: var(--accent);
 }
-.pack {
+.tag span {
+  margin-left: -8px;
+  color: #70706e;
+  margin-right: 6px;
+}
+.pack,
+.turntable {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: hidden;
+  display: grid;
+  place-items: center;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
 }
-.pack img {
-  display: block;
+.bottle {
+  position: relative;
   height: 100%;
-  width: auto;
-  flex: none;
-  max-width: 176%;
+  aspect-ratio: 300 / 640;
+  max-width: 100%;
+  transition: transform 0.8s var(--ease);
+}
+.bottle svg,
+.bottle canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  stroke: none;
+}
+.bottle canvas {
+  opacity: 0;
   object-fit: contain;
-  object-position: center;
 }
-.pack::before,
-.pack::after {
+.modeled .bottle canvas {
+  opacity: 1;
+}
+.modeled .bottle svg {
+  opacity: 0;
+}
+.bottle::before,
+.bottle::after {
   content: '';
-  flex: 1;
-  height: 100%;
-  background: var(--image) left / 5000% 100% no-repeat;
+  position: absolute;
+  inset: auto 11% 4% 11%;
+  height: 7%;
+  background: radial-gradient(ellipse, #1b19163b 0%, transparent 69%);
+  transform: scale(1.5, 0.84);
+  transition: opacity 0.7s;
 }
-.pack::after {
-  background-position: right;
-  transform: skewY(-10deg);
-  transform-origin: left;
-  mask-image: linear-gradient(90deg, black 0%, transparent 100%);
+.bottle::after {
+  bottom: 6.7%;
+  transform: scale(1, 0.36);
+  opacity: 0.77;
+}
+#cleanse .bottle::after {
+  bottom: 5.4%;
+}
+#hydrate .bottle::after,
+#protect .bottle::after {
+  bottom: 3.5%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pack:hover .bottle {
+    transform: translateY(-2%) scale(1.05);
+  }
+  .pack:hover .bottle::after {
+    opacity: 0.2;
+  }
 }
 .details {
   display: grid;
   align-items: center;
   grid-template-columns: 1fr auto;
   gap: clamp(12px, 2.4vh, 28px) 14px;
-  padding: clamp(10px, 2vh, 27px) var(--gutter) clamp(22px, 5vh, 68px);
   position: relative;
-  background: white;
+  border-top: 1px solid #15161a1f;
+  padding: clamp(18px, 3.6vh, 48px) 0 clamp(26px, 5vh, 75px);
+  margin: 0 var(--gutter);
 }
 .details h2 {
-  font-size: clamp(23px, min(2.42vw, 4.85vh), 52px);
+  font-size: clamp(23px, min(2.27vw, 4.45vh), 52px);
   line-height: 1.13;
   letter-spacing: -0.045em;
   font-weight: 500;
@@ -254,6 +310,7 @@ s {
   display: none;
 }
 .pinned .controls {
+  z-index: 3;
   position: absolute;
   right: var(--gutter);
   top: var(--gutter);
@@ -272,23 +329,4 @@ s {
 
 .pinned .step:not(.current) {
   pointer-events: none;
-}
-.current .pack {
-  animation: arrive 0.88s var(--ease);
-}
-.current .description,
-.current .notes > * {
-  animation: slide 0.62s var(--ease);
-}
-@keyframes arrive {
-  from {
-    transform: translateY(var(--from, 18px)) scale(0.94);
-    opacity: 0.15;
-  }
-}
-@keyframes slide {
-  from {
-    transform: translateY(var(--from, 18px));
-    opacity: 0;
-  }
 }

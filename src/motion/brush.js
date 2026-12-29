@@ -1,4 +1,13 @@
-import { MAX_SPOTS, brushSize, overProduct, lifeFor, trailSize } from './brushMath'
+import {
+  MAX_SPOTS,
+  brushSize,
+  overProduct,
+  lifeFor,
+  trailSize,
+  grow,
+  coverage,
+  creamTrace,
+} from './brushMath'
 
 function readAlpha(img) {
   const map = document.createElement('canvas')
@@ -12,7 +21,7 @@ function readAlpha(img) {
 // Same interaction without WebGL, using radial masks in the fitted image's coordinates.
 function mask(element, skin, size, path, count) {
   const spots = []
-  for (let i = 0; i < count * 3; i += 3) {
+  for (let i = 0; i < count * 4; i += 4) {
     const x = 50 + (100 * path[i] * size.height) / size.width / (skin ? 1 : 1.22)
     const y = 50 - (100 * path[i + 1]) / (skin ? 1 : 0.88)
     spots.push(
@@ -22,7 +31,9 @@ function mask(element, skin, size, path, count) {
         x +
         '% ' +
         y +
-        '%, black 83%, transparent)',
+        '%, rgba(0,0,0,' +
+        (skin ? 1 : path[i + 3]) +
+        ') 94%, transparent)',
     )
   }
   element.style.maskImage = spots.join(',') || ''
@@ -32,7 +43,9 @@ function mask(element, skin, size, path, count) {
 
 export function bindBrush({ host, canvas, fallback, image, skin, reduced, onExplore }) {
   const alpha = skin ? null : readAlpha(image)
-  const path = new Float32Array(MAX_SPOTS * 3)
+  const pipette = skin && host.querySelector('.dose')
+  const cream = host.dataset.formula === 'cream'
+  const path = new Float32Array(MAX_SPOTS * 4)
   const trail = []
   const events = new AbortController()
   const listen = (el, type, fn) =>
@@ -46,10 +59,11 @@ export function bindBrush({ host, canvas, fallback, image, skin, reduced, onExpl
     onExplore(value)
   }
   function draw(count) {
-    if (gpu) gpu.draw(count)
+    if (gpu) gpu.draw(count, !!(pipette && live && !cream))
     else mask(fallback, skin, size, path, count)
   }
   function reset() {
+    if (pipette) host.removeAttribute('data-dosing')
     clearTimeout(restore)
     clearTimeout(touch)
     cancelAnimationFrame(frame)
@@ -60,7 +74,7 @@ export function bindBrush({ host, canvas, fallback, image, skin, reduced, onExpl
     draw(0)
   }
   function measure() {
-    const { width, height } = host.getBoundingClientRect()
+    const { clientWidth: width, clientHeight: height } = host
     if (
       !width ||
       !height ||
@@ -77,14 +91,23 @@ export function bindBrush({ host, canvas, fallback, image, skin, reduced, onExpl
   function render(now) {
     frame = 0
     let count = 0
-    function add(point, radius) {
-      const offset = count * 3
+    function add(point, radius, opacity = 1) {
+      const offset = count * 4
       path[offset] = point.x
       path[offset + 1] = point.y
       path[offset + 2] = radius
+      path[offset + 3] = opacity
       count++
     }
-    if (live) add(live, size.radius)
+    if (live) {
+      const progress = skin || reduced ? 1 : grow(now - live.start)
+      if (progress > 0) add(live, size.radius * progress, cream ? 0 : 1)
+      if (progress < 1) schedule()
+      if (pipette) {
+        host.style.setProperty('--px', size.width / 2 + live.x * size.height + 'px')
+        host.style.setProperty('--py', (0.5 - live.y) * size.height + 'px')
+      }
+    }
     for (let i = trail.length - 1; i >= 0; i--) {
       const point = trail[i],
         age = (now - point.time) / point.life
@@ -92,8 +115,10 @@ export function bindBrush({ host, canvas, fallback, image, skin, reduced, onExpl
         trail.splice(i, 1)
         continue
       }
-      const radius = size.radius * point.weight * trailSize(trail.length - 1 - i, age)
-      if (radius > 0.003) add(point, radius)
+      const opening = skin ? 1 : grow(now - point.start)
+      const radius = opening * size.radius * point.weight * trailSize(trail.length - 1 - i, age)
+      const amount = cream ? creamTrace(now - point.time, now - point.start) : coverage(age)
+      if (radius > 0.003) add(point, radius, amount)
     }
     draw(count)
     if (trail.length) schedule()
@@ -106,9 +131,11 @@ export function bindBrush({ host, canvas, fallback, image, skin, reduced, onExpl
     if (trail.length === MAX_SPOTS - 1) trail.shift()
     const life = lifeFor(trail.length, skin)
     for (const point of trail) point.life = Math.max(point.life, life)
-    trail.push({ x, y, weight, life, time: performance.now() })
+    const time = performance.now()
+    trail.push({ x, y, weight, life, time, start: live?.start ?? time })
   }
   function leave() {
+    if (pipette) host.removeAttribute('data-dosing')
     clearTimeout(touch)
     if (live) dab(live.x, live.y)
     live = previous = null
@@ -118,13 +145,13 @@ export function bindBrush({ host, canvas, fallback, image, skin, reduced, onExpl
   }
   function move(event) {
     if (disabled || !event.isPrimary || !size) return
-    if (!skin && event.target.closest('nav,.hero-foot')) {
+    if (!skin && event.target.closest('nav,.hero-foot,.offer-seal,.letter-u')) {
       if (live) leave()
       return
     }
     const rect = host.getBoundingClientRect()
-    const x = (event.clientX - rect.left - size.width / 2) / size.height
-    const y = 0.5 - (event.clientY - rect.top) / size.height
+    const x = (((event.clientX - rect.left) / rect.width - 0.5) * size.width) / size.height
+    const y = 0.5 - (event.clientY - rect.top) / rect.height
     if (!hit(x, y)) {
       if (live) leave()
       return
@@ -148,7 +175,8 @@ export function bindBrush({ host, canvas, fallback, image, skin, reduced, onExpl
       dab(x, y)
       previous = { x, y }
     }
-    live = { x, y }
+    if (pipette && !live) host.setAttribute('data-dosing', '')
+    live = { x, y, start: live?.start ?? performance.now() }
     if (event.type === 'pointerdown') dab(x, y, 1.15)
     schedule()
   }
@@ -162,7 +190,7 @@ export function bindBrush({ host, canvas, fallback, image, skin, reduced, onExpl
     import('./brushRenderer')
       .then(({ createRenderer }) => {
         if (events.signal.aborted || !size) return
-        gpu = createRenderer(canvas, image, skin, path)
+        gpu = createRenderer(canvas, image, skin, path, cream)
         if (!gpu) return
         gpu.resize(size)
         mask(fallback, skin, size, path, 0)
@@ -179,6 +207,7 @@ export function bindBrush({ host, canvas, fallback, image, skin, reduced, onExpl
     schedule()
   })
   listen(host, 'pointermove', move)
+  if (pipette) listen(host, 'pointerenter', move)
   listen(host, 'pointerdown', move)
   listen(host, 'pointercancel', leave)
   listen(host, 'pointerleave', (e) => {

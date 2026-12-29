@@ -8,7 +8,7 @@ export default function Footer({ openPanel, goHome }) {
           <a href="#home" onClick={goHome} aria-label="Minimalist home">
             <img src={logo} width="562" height="96" alt="Minimalist" />
           </a>
-          <p>Skin, hair &amp; body care.</p>
+          <p>Skin, hair, body &amp; baby care.</p>
           <a href="https://beminimalist.co/collections/all" className="store-link">
             Shop all products <Icon name="external" />
           </a>
@@ -18,10 +18,16 @@ export default function Footer({ openPanel, goHome }) {
           <button aria-haspopup="dialog" onClick={() => openPanel('sellers')}>
             Best Sellers
           </button>
-          <a href="https://beminimalist.co/collections/skin-body-1">Skin &amp; Body</a>
-          <a href="https://beminimalist.co/collections/hair">Hair</a>
+          <a href="#body" onClick={goHome}>
+            Body Care
+          </a>
+          <a href="#hair" onClick={goHome}>
+            Hair Care
+          </a>
           <a href="https://beminimalist.co/collections/lip-treatment">Lip</a>
-          <a href="https://beminimalist.co/collections/baby-care">Baby Care</a>
+          <a href="#baby" onClick={goHome}>
+            Baby Care
+          </a>
         </div>
         <div className="group">
           <h2>Minimalist</h2>
@@ -46,7 +52,7 @@ export default function Footer({ openPanel, goHome }) {
       </div>
       <div className="legal">
         <span>© 2026 Minimalist</span>
-        <span>Skin visuals are AI illustrations. Prices may change at the store.</span>
+        <span>Routine images are illustrative. Prices may change at the store.</span>
         <a href="https://beminimalist.co/pages/terms">Terms</a>
         <a href="https://beminimalist.co/pages/cookie-policy">Cookies</a>
       </div>

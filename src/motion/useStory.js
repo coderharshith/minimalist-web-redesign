@@ -55,9 +55,33 @@ export function useStory() {
           onRefreshInit: measure,
         },
       })
-      const duration = timing.settle - timing.hold
+      // Leave space for the study before the product reaches its final position.
+      const duration = timing.settle - timing.hold - 0.11
       timeline
         .to({}, { duration: distance }, 0)
+        .fromTo(
+          '.offer-motion',
+          { rotationX: 0, rotationY: 0, rotation: 0, yPercent: 0 },
+          { rotationX: -22, rotationY: 15, rotation: -8, yPercent: -6, duration: 0.12 },
+          0,
+        )
+        .to(
+          '.offer-motion',
+          { rotationX: 17, rotationY: -13, rotation: 5, yPercent: 2, duration: 0.13 },
+          0.12,
+        )
+        .to(
+          '.offer-motion',
+          {
+            rotationX: -38,
+            rotationY: 24,
+            rotation: -10,
+            yPercent: -28,
+            duration: 0.19,
+          },
+          0.25,
+        )
+        .fromTo('.offer-seal', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.19 }, 0.25)
         .fromTo(
           '.hero-copy',
           { x: 0, y: 0, scale: 1 },
@@ -79,20 +103,32 @@ export function useStory() {
         .fromTo(
           '.hero-copy',
           { opacity: 1 },
-          { opacity: () => (mobile.matches ? 0 : 1), duration: 0.42 },
-          0.56,
+          { opacity: () => (mobile.matches ? 0 : 1), duration: 0.32 },
+          0.42,
         )
         .fromTo(
           '.routine',
-          { y: () => stage.offsetHeight * 0.19, opacity: 0 },
+          { y: () => stage.offsetHeight * 0.15, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: timing.settle - timing.enter,
-            ease: 'power1.inOut',
+            duration: 0.48,
+            ease: 'power2.out',
             force3D: true,
           },
           timing.enter,
+        )
+        .fromTo(
+          '.routine .pack',
+          { yPercent: 72, scale: 0.86 },
+          { yPercent: 0, scale: 1, duration: 0.55, ease: 'power3.out' },
+          timing.enter,
+        )
+        .fromTo(
+          '.routine .study',
+          { opacity: 0, yPercent: 24 },
+          { opacity: 1, yPercent: 0, duration: 0.4, ease: 'sine.out' },
+          timing.enter + 0.14,
         )
 
       function update() {
@@ -163,6 +199,10 @@ export function useStory() {
       function jump() {
         const index = products.findIndex((p) => '#' + p.id === location.hash)
         if (index >= 0 || location.hash === '#home') move(index, true)
+        else {
+          const section = document.getElementById(location.hash.slice(1))
+          if (section?.matches('.care-section')) section.scrollIntoView({ behavior: 'instant' })
+        }
       }
       const frame = requestAnimationFrame(jump)
       window.addEventListener('hashchange', jump)

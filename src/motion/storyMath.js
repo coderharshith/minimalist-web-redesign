@@ -1,8 +1,8 @@
 // Scroll distances are measured in small viewport heights (1 = one screen).
 export const storyTiming = {
   hold: 0.34,
-  enter: 0.86,
-  settle: 1.32,
+  enter: 0.6,
+  settle: 1.2,
   step: 1.1,
   lastHold: 0.85,
   scrub: 0.56,
@@ -16,7 +16,7 @@ export function stageAt(position, count) {
     index: Math.max(0, Math.min(count - 1, index)),
     // Fractional pixels can remain after Home, zoom or rotating a phone.
     scrolling: position > 0.012,
-    visible: position >= settle - 0.08,
+    visible: position >= settle - 0.16,
   }
 }
 

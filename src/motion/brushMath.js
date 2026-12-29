@@ -1,5 +1,13 @@
 export const MAX_SPOTS = 44
 
+// Open from the point of contact. Each mark recedes on its own clock.
+export const grow = (ms) => smooth(ms / 265)
+export const coverage = (age) => 1 - smooth((age - 0.44) / 0.5)
+
+// A dab briefly leaves a white streak, then the illuminated photo shows through.
+export const creamTrace = (elapsed, contact) =>
+  smooth((contact - 450) / 220) * (1 - smooth((elapsed - 120) / 890))
+
 export function smooth(n) {
   const x = Math.max(0, Math.min(1, n))
   return x * x * (3 - 2 * x)

@@ -15,11 +15,11 @@ import {
 import fragmentShader from './paper.frag?raw'
 
 // A single triangle covers the screen, but fragments are shaded only around the stroke.
-export function createRenderer(canvas, image, skin, path) {
+export function createRenderer(canvas, image, skin, path, cream) {
   const options = {
     alpha: true,
     antialias: false,
-    premultipliedAlpha: false,
+    premultipliedAlpha: true,
     depth: false,
     stencil: false,
   }
@@ -40,6 +40,8 @@ export function createRenderer(canvas, image, skin, path) {
     imageSize: { value: new Vector2() },
     brush: { value: 0 },
     skin: { value: skin },
+    cream: { value: cream },
+    dosing: { value: false },
     path: { value: path },
     count: { value: 0 },
   }
@@ -69,7 +71,8 @@ export function createRenderer(canvas, image, skin, path) {
       uniforms.imageSize.value.set(iw, ih)
       uniforms.brush.value = radius
     },
-    draw(count) {
+    draw(count, dosing) {
+      uniforms.dosing.value = dosing
       renderer.clear()
       if (!count) return
       const h = canvas.height,
@@ -78,7 +81,7 @@ export function createRenderer(canvas, image, skin, path) {
         right = 0,
         bottom = h,
         top = 0
-      for (let i = 0; i < count * 3; i += 3) {
+      for (let i = 0; i < count * 4; i += 4) {
         const x = w / 2 + h * path[i],
           y = h / 2 + h * path[i + 1],
           pad = h * (path[i + 2] + uniforms.brush.value * 0.85)

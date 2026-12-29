@@ -1,0 +1,209 @@
+.dose {
+  position: absolute;
+  top: var(--py, 50%);
+  left: var(--px, 50%);
+  width: clamp(42px, min(4.35vw, 8.2vh), 86px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.26s;
+}
+.skin[data-dosing] .dose {
+  opacity: 1;
+}
+.skin:not([data-dosing]) .dose {
+  visibility: hidden;
+}
+.skin[aria-pressed='true'] .shine {
+  filter: brightness(1.08);
+}
+.skin[data-dosing] .skin-hint {
+  opacity: 0;
+}
+.skin-hint {
+  transition: opacity 0.25s;
+}
+.skin .serum-base {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 50% 54%;
+  filter: brightness(0.96);
+  opacity: 0;
+  transition: opacity 0.38s 0.25s ease;
+}
+.skin[data-dosing] .serum-base {
+  opacity: 1;
+  transition-delay: 0s;
+}
+.dose.gold .falling,
+.dose.gold .bead {
+  background-color: #ed9308a8;
+  box-shadow:
+    inset 2px 1px 4px #fffad6,
+    inset -3px -5px 6px #ffc344,
+    inset 6px 5px 10px #8a4006aa,
+    1px 2px 2px #6f340999,
+    6px 7px 6px #81380442;
+}
+.dose.milk .bead,
+.dose.milk .falling {
+  background-color: #fff9eecd;
+}
+.dose.milk .pipette {
+  filter: brightness(1.2) saturate(0.4) drop-shadow(6px 9px 5px #34281b44);
+}
+.dose .pipette.nozzle {
+  width: 132%;
+  left: -16%;
+  height: 420%;
+  stroke: none;
+}
+.dose.cream .falling {
+  background: radial-gradient(ellipse at 32% 28%, white 0%, #f7f7f2 43%, #cccbc7 100%);
+  box-shadow:
+    inset -1px -2px 4px #a4a4a1a8,
+    1px 2px 3px #49372955;
+}
+.swirl {
+  position: absolute;
+  width: 110%;
+  height: 98%;
+  inset: 0 auto auto -5%;
+  stroke: none;
+  filter: drop-shadow(1px 3px 3px #57362061);
+}
+[data-dosing] .swirl {
+  animation: spread 2.45s both;
+}
+@keyframes spread {
+  0%,
+  22% {
+    opacity: 0;
+    transform: scale(0.1) rotate(-12deg);
+  }
+  31% {
+    opacity: 1;
+    transform: scale(0.95, 1.04);
+  }
+  46% {
+    opacity: 1;
+    transform: scale(1.1, 0.92) rotate(-8deg);
+  }
+  74% {
+    opacity: 0.86;
+    transform: scale(1.22, 0.72) rotate(-11deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-20%) scale(1.8, 0.52) rotate(-12deg);
+  }
+}
+.dose .pipette {
+  width: 58%;
+  height: 600%;
+  position: absolute;
+  bottom: 140%;
+  left: 21%;
+  transform: rotate(33deg);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(7px 9px 5px #41231744);
+}
+.dose .falling,
+.dose .bead {
+  display: block;
+  position: absolute;
+  inset: 5% 1%;
+  border-radius: 49% 51% 49% 51% / 52% 46% 54% 48%;
+  box-shadow:
+    inset 1px 1px 2px #fff8,
+    inset 0 -2px 2px #69371596,
+    inset -4px -3px 6px #fff9,
+    inset 4px 5px 10px #77341066,
+    1px 2px 1px #5f291b99,
+    5px 8px 8px #401d1652;
+  background:
+    radial-gradient(ellipse 10% 6% at 25% 25%, white 22%, #ffffffb0 68%, transparent 100%),
+    radial-gradient(circle at 37% 18%, #fffffff5 2%, transparent 5%),
+    radial-gradient(ellipse 16% 9% at 68% 86%, #fffffff0, transparent),
+    radial-gradient(ellipse at 45% 50%, transparent 46%, #64331978 68%, #fff9 71%);
+}
+.bead::before {
+  content: '';
+  position: absolute;
+  inset: 8% 10%;
+  border-top: 2px solid #fff9;
+  transform: rotate(-35deg);
+  border-radius: 50%;
+}
+.dose .falling {
+  inset: auto 34% 110%;
+  height: 35%;
+  border-radius: 40% 60% 55% 45% / 61% 65% 35% 39%;
+  box-shadow:
+    inset -2px -2px 4px #4c230977,
+    inset 1px 2px 4px #fff9;
+}
+[data-dosing] .pipette {
+  animation: dispense 1.28s var(--ease) both;
+}
+[data-dosing] .falling {
+  animation: release 1.28s both;
+}
+[data-dosing] .bead {
+  animation: land 1.28s both;
+}
+@keyframes dispense {
+  0% {
+    transform: translate(28%, -5%) rotate(33deg);
+  }
+  28%,
+  48% {
+    transform: rotate(33deg);
+  }
+  100% {
+    transform: translate(32%, -6%) rotate(33deg);
+  }
+}
+@keyframes release {
+  0% {
+    transform: translateY(-45%) scale(0.15);
+  }
+  28% {
+    transform: translateY(0) scale(0.95, 1.23);
+    animation-timing-function: ease-in;
+  }
+  46% {
+    transform: translateY(200%) scale(1);
+    opacity: 1;
+  }
+  47%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes land {
+  0%,
+  42% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  56% {
+    opacity: 1;
+    transform: scale(1.1, 0.89);
+  }
+  68% {
+    transform: scale(0.95, 1.04);
+  }
+  84%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dose .falling {
+    display: none;
+  }
+}

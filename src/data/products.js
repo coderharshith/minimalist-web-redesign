@@ -2,6 +2,7 @@
 export const products = [
   {
     id: 'cleanse',
+    formula: 'clear',
     step: 'Cleanse',
     pack: 'cleanser',
     image: 'skin',
@@ -20,6 +21,7 @@ export const products = [
   },
   {
     id: 'treat',
+    formula: 'gold',
     step: 'Treat',
     pack: 'serum',
     image: 'apply-serum',
@@ -38,6 +40,7 @@ export const products = [
   },
   {
     id: 'hydrate',
+    formula: 'cream',
     step: 'Moisturize',
     pack: 'cream',
     image: 'apply-moisturizer',
@@ -57,6 +60,7 @@ export const products = [
   },
   {
     id: 'protect',
+    formula: 'cream',
     step: 'Protect',
     pack: 'spf',
     image: 'apply-sunscreen',
@@ -78,9 +82,7 @@ export const products = [
 
 export function matchesProduct(product, query) {
   const { name, type, step, size, concern, benefit, keywords } = product
-  const content = [name, type, step, size, ...concern, benefit, keywords]
-    .join(' ')
-    .toLowerCase()
+  const content = [name, type, step, size, ...concern, benefit, keywords].join(' ').toLowerCase()
   const terms = content.split(/[^a-z0-9]+/)
   return query
     .toLowerCase()

@@ -3,6 +3,7 @@ import { products } from './data/products'
 import Hero from './components/Hero'
 import Routine from './components/Routine'
 import Footer from './components/Footer'
+import Collections from './components/Collections'
 import StoreDrawer from './components/StoreDrawer'
 import { useStory } from './motion/useStory'
 
@@ -15,32 +16,46 @@ export default function App() {
     event.preventDefault()
     openPanel(null)
     const index = products.findIndex((p) => '#' + p.id === event.currentTarget.hash)
-    story.go(index)
+    if (index !== -1 || event.currentTarget.hash === '#home') story.go(index)
+    else {
+      const hash = event.currentTarget.hash
+      if (location.hash !== hash) history.pushState(null, '', hash)
+      requestAnimationFrame(() =>
+        document.getElementById(hash.slice(1))?.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
+        }),
+      )
+    }
   }
 
   return (
     <div className={story.pinned ? 'pinned' : ''}>
-      <main
-        ref={story.root}
-        id="home"
-        className="story"
-        style={{ '--travel': story.travel * 100 + 'svh' }}
-      >
-        <div className="stage">
-          <Hero
-            scrolling={story.scrolling}
-            disabled={!!panel}
-            openPanel={openPanel}
-            navigate={navigate}
-          />
-          <Routine
-            index={story.index}
-            visible={story.visible}
-            direction={story.direction}
-            pinned={story.pinned}
-            go={story.go}
-          />
+      <main>
+        <div
+          ref={story.root}
+          id="home"
+          className="story"
+          style={{ '--travel': story.travel * 100 + 'svh' }}
+        >
+          <div className="stage">
+            <Hero
+              scrolling={story.scrolling}
+              disabled={!!panel}
+              openPanel={openPanel}
+              navigate={navigate}
+            />
+            <Routine
+              index={story.index}
+              visible={story.visible}
+              direction={story.direction}
+              pinned={story.pinned}
+              go={story.go}
+            />
+          </div>
         </div>
+        <Collections navigate={navigate} />
       </main>
       <Footer openPanel={openPanel} goHome={navigate} />
       {panel && <StoreDrawer panel={panel} openPanel={openPanel} navigate={navigate} />}

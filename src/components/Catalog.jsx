@@ -1,7 +1,17 @@
 import Icon from './Icon'
-export default function Catalog({ openPanel }) {
+import { collections } from '../data/collections'
+import { photo } from '../data/images'
+export default function Catalog({ openPanel, navigate }) {
   return (
     <div id="catalog">
+      <div className="shop-grid">
+        {collections.map((group) => (
+          <a key={group.id} href={'#' + group.id} onClick={navigate}>
+            <img alt="" src={photo(group.items[0].image)} />
+            {group.name} care <Icon name="right" />
+          </a>
+        ))}
+      </div>
       <div className="menu-list">
         <button aria-haspopup="dialog" onClick={() => openPanel('sellers')}>
           Best Sellers <Icon name="right" />
@@ -9,7 +19,6 @@ export default function Catalog({ openPanel }) {
         <button aria-haspopup="dialog" onClick={() => openPanel('bodycare')}>
           Skin &amp; Body Care <Icon name="right" />
         </button>
-        <a href="https://beminimalist.co/collections/baby-care">Baby Care</a>
         <button aria-haspopup="dialog" onClick={() => openPanel('haircare')}>
           Hair Care <Icon name="right" />
         </button>

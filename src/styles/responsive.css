@@ -97,6 +97,14 @@
   .small {
     font-size: 10px;
   }
+  .pinned .routine::before {
+    display: none;
+  }
+  .notes .use {
+    border-top: none;
+    margin-top: 0.5em;
+    padding-top: 0;
+  }
   .step {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -115,17 +123,20 @@
   }
   .picture {
     order: 3;
-    background: var(--pack);
+    background: var(--studio);
     min-height: 0;
     height: 56vh;
   }
   .details {
+    margin: 0;
+    border: 0;
     order: 4;
     padding: 0;
     gap: 13px;
   }
   .tag {
     top: 15px;
+    height: auto;
     left: 14px;
     transform: none;
   }
@@ -161,9 +172,13 @@
     overflow: visible;
   }
   .pinned .pack {
+    overflow: hidden;
     position: relative;
     height: 100%;
     width: 100%;
+  }
+  .pinned .bottle {
+    height: min(100%, 104vw);
   }
   .pinned .tag {
     top: 5dvh;

@@ -145,3 +145,62 @@ dialog::backdrop {
   grid-column: 1/-1;
   margin-top: 0;
 }
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.shop-grid a,
+.collection-link {
+  font-size: 15px;
+  font-weight: 500;
+}
+.shop-grid a {
+  overflow: hidden;
+}
+.shop-grid img {
+  width: 100%;
+  aspect-ratio: 0.96;
+  object-fit: cover;
+  margin-bottom: 9px;
+  transition: transform 0.55s var(--ease);
+}
+.shop-grid a:hover img {
+  transform: translateY(-4px);
+}
+.shop-grid svg {
+  width: 14px;
+  vertical-align: middle;
+}
+.collection-link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+  background: var(--pack);
+  padding-right: 18px;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+.collection-link img {
+  height: 94px;
+}
+.collection-link svg {
+  margin-left: auto;
+  width: 19px;
+}
+.menu-photo {
+  display: inline-block;
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin-right: 8px;
+  object-fit: cover;
+}
+@media (max-width: 420px) {
+  .shop-grid a {
+    font-size: 13px;
+  }
+}

@@ -27,7 +27,10 @@ export default function Hero({ openPanel, navigate, disabled, scrolling }) {
             aria-label="Minimalist makes you more bright, more clear and more confident."
           >
             <span className="line">
-              <span>Minimalist</span> <span>makes you</span>
+              <span>Minimalist</span>{' '}
+              <span>
+                makes yo<span className="letter-u">u</span>
+              </span>
             </span>
             <span className="line">
               <span>
@@ -56,6 +59,20 @@ export default function Hero({ openPanel, navigate, disabled, scrolling }) {
         fetchPriority="high"
       />
       <canvas ref={canvas} id="reveal" aria-hidden="true" />
+      <a
+        className="offer-seal"
+        href="https://beminimalist.co/pages/minimalist-b2g1-offer"
+        aria-label="Buy two, get the third free. Shop the offer"
+      >
+        <span className="offer-motion">
+          <span className="offer-paper">
+            <strong>Buy 2</strong>Get 3rd free
+            <span className="offer-action">
+              Shop now <Icon name="external" />
+            </span>
+          </span>
+        </span>
+      </a>
       <Header openPanel={openPanel} goHome={navigate} />
       <div className="hero-foot">
         <div className="hint small">

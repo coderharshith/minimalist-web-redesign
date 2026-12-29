@@ -1,7 +1,32 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { stageAt, positionFor, travel, fitHeading } from '../src/motion/storyMath.js'
-import { brushSize, overProduct, lifeFor, trailSize } from '../src/motion/brushMath.js'
+import {
+  brushSize,
+  overProduct,
+  lifeFor,
+  trailSize,
+  grow,
+  coverage,
+  creamTrace,
+} from '../src/motion/brushMath.js'
+
+test('cream lands before the swipe appears and the glow outlasts the swipe', () => {
+  assert.equal(creamTrace(0, 100), 0)
+  assert.equal(creamTrace(100, 760), 1)
+  assert.ok(creamTrace(500, 950) > 0 && creamTrace(500, 950) < 1)
+  assert.equal(creamTrace(1100, 2000), 0)
+  assert.ok(lifeFor(1, true) > 1100)
+})
+
+test('the reveal grows locally, stays opaque and fades back to the undisturbed type', () => {
+  assert.equal(grow(0), 0)
+  assert.ok(grow(130) > 0 && grow(130) < 1)
+  assert.equal(grow(300), 1)
+  assert.equal(coverage(0.4), 1)
+  assert.ok(coverage(0.7) < 1 && coverage(0.7) > 0)
+  assert.equal(coverage(1), 0)
+})
 
 test('arrows and deep links land inside each product, including a longer future routine', () => {
   for (const count of [1, 4, 7]) {

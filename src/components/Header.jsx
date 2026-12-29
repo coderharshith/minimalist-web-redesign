@@ -24,7 +24,9 @@ export default function Header({ openPanel, goHome }) {
         <button aria-haspopup="dialog" onClick={() => openPanel('bodycare')}>
           Skin &amp; Body Care <Icon name="down" />
         </button>
-        <a href="https://beminimalist.co/collections/baby-care">Baby Care</a>
+        <a href="#baby" onClick={goHome}>
+          Baby Care
+        </a>
         <button aria-haspopup="dialog" onClick={() => openPanel('haircare')}>
           Hair Care <Icon name="down" />
         </button>
